@@ -4,7 +4,7 @@
 *.dll
 *.so
 *.dylib
-gito
+/gito
 
 # Test binary
 *.test
@@ -30,3 +30,7 @@ Thumbs.db
 
 # Build output
 dist/
+
+# Private contribution data
+/local.json
+/contributions/

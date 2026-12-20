@@ -1,7 +1,9 @@
+// Package github accesses GitHub through gh and curl.
 package github
 
 import "time"
 
+// PullRequest holds the fields used to create or display a pull request.
 type PullRequest struct {
 	Number    int
 	Title     string
@@ -17,11 +19,13 @@ type PullRequest struct {
 	Reviewers []string
 }
 
+// Branch identifies the base or head of a pull request.
 type Branch struct {
 	Ref string
 	SHA string
 }
 
+// ReviewComment describes a comment on a pull request diff.
 type ReviewComment struct {
 	Author            string
 	AuthorAssociation string
@@ -33,6 +37,7 @@ type ReviewComment struct {
 	CreatedAt         time.Time
 }
 
+// Client manages GitHub pull requests and review comments.
 type Client interface {
 	CreatePullRequest(repo string, pr PullRequest) (*PullRequest, error)
 	ListPullRequests(repo, state string, limit int) ([]PullRequest, error)

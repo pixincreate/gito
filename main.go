@@ -1,3 +1,4 @@
+// Command gito manages GitHub pull requests and contribution archives.
 package main
 
 import (
@@ -9,12 +10,8 @@ import (
 
 var version = "dev"
 
-func init() {
-	cmd.SetVersion(version)
-}
-
 func main() {
-	if err := cmd.Execute(); err != nil {
+	if err := cmd.New(version).Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
